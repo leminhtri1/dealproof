@@ -1,5 +1,6 @@
 [
-  { "file": "1-deals.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 } },
-  { "file": "2-deal.jpg", "path": "#/deal/dyson-v9", "viewport": { "width": 1280, "height": 800 } },
-  { "file": "3-deal-phone.jpg", "path": "#/deal/airpods-pro-3", "viewport": { "width": 390, "height": 844 } }
+  { "file": "1-deals.jpg", "path": "#/?off=40", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "2-deal.jpg", "path": "#/deal/apple-airpods-pro-3--amazon", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "3-compare.jpg", "path": "#/compare", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "4-phone.jpg", "path": "#/?q=ninja", "viewport": { "width": 390, "height": 844 } }
 ]

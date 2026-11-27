@@ -3,13 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deal List</title>
-<link rel="stylesheet" href="style.css">
+<title>Dealproof — Black Friday deals, checked</title>
+<meta name="description" content="Black Friday and Cyber Monday deals with the store, the real discount, when each price was checked and an honest verdict on whether it is really a deal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 15 15 3h12a2 2 0 0 1 2 2v12L17 29a2 2 0 0 1-3 0L3 18a2 2 0 0 1 0-3z' fill='%23d9480f'/%3E%3Ccircle cx='23' cy='9' r='2.6' fill='%23fff8ec'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/cards.css">
+<link rel="stylesheet" href="styles/detail.css">
 <script type="module" src="main.js"></script>
 </head>
 <body>
-<header><a href="#/">Deal List</a></header>
-<main id="app"></main>
-<footer>Eight Black Friday deals, each with the store, the price and when it was checked.</footer>
+<header class="masthead">
+  <a class="brand" href="#/" aria-label="Dealproof home">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15 15 3h12a2 2 0 0 1 2 2v12L17 29a2 2 0 0 1-3 0L3 18a2 2 0 0 1 0-3z"/><circle cx="23" cy="9" r="2.6"/><path class="tick" d="m9.5 17 4 4 7-8"/></svg>
+    <span class="brand-name">Deal<b>proof</b></span>
+  </a>
+  <form class="search" id="search" role="search">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
+    <input id="q" type="search" placeholder="Search 300+ checked deals: AirPods, Dyson, Lego…" autocomplete="off" aria-label="Search deals">
+  </form>
+  <nav class="topnav">
+    <a href="#/" data-nav="list">Deals</a>
+    <a href="#/compare" data-nav="compare">Compare stores</a>
+    <a href="#/method" data-nav="method">How we check</a>
+  </nav>
+</header>
+<main id="app" aria-live="polite"><p class="loading">Loading checked deals…</p></main>
+<footer class="sitefoot">
+  <p><b>Dealproof</b> lists Black Friday and Cyber Monday 2026 deals. Every price was read on a named source page at the time shown on its card; prices change fast, so the store's page has the final word.</p>
+</footer>
 </body>
 </html>

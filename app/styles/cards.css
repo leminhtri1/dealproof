@@ -1,0 +1,44 @@
+/* Deal cards: a price tag with the price in receipt type, a perforated line above the check stamp, and the store button. */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 12px; }
+
+.card {
+  position: relative; display: flex; flex-direction: column; gap: 7px;
+  background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: 12px 14px 12px; box-shadow: 0 1px 0 rgba(60, 40, 10, .05);
+}
+.card:hover { border-color: #cdbca2; box-shadow: 0 6px 18px rgba(60, 40, 10, .09); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card-title { display: flex; gap: 8px; align-items: flex-start; text-decoration: none; font-weight: 650; font-size: 14.5px; line-height: 1.3; min-height: 38px; }
+.card-title .glyph { color: var(--ink-3); margin-top: -1px; }
+.card-title span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-title:hover span { text-decoration: underline; }
+
+.prices { display: flex; align-items: baseline; gap: 8px; font-family: var(--mono); }
+.prices .now { font-size: 25px; font-weight: 800; letter-spacing: -0.03em; }
+.prices .was { font-size: 14px; }
+.prices .off { margin-left: auto; font: 800 14px var(--mono); color: var(--signal-ink); background: var(--signal); padding: 3px 7px; border-radius: 6px; }
+
+.evidence { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.also { margin: 0; font-size: 12.5px; font-weight: 650; }
+.also.warn { color: var(--padded); }
+.also.good { color: var(--lowest); }
+.code { margin: 0; font-size: 12.5px; }
+
+.card-foot { margin-top: auto; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 8px; padding-top: 9px; border-top: 1.5px dashed var(--rule); }
+.checked { grid-column: 1 / -1; font-size: 11.5px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.via { font-size: 11px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.checked i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--lowest); margin-right: 5px; vertical-align: 1px; }
+.go { display: inline-flex; align-items: center; gap: 5px; flex: none; text-decoration: none; font-weight: 700; font-size: 12.5px; background: var(--ink); color: var(--signal-ink); padding: 7px 10px; border-radius: 8px; }
+.go:hover { background: var(--signal); }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; gap: 10px; }
+  .card { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; padding: 11px 12px; }
+  .card-top, .card-title, .evidence, .also, .code, .card-foot { grid-column: 1 / -1; }
+  .card-title { min-height: 0; font-size: 14px; }
+  .prices .now { font-size: 22px; }
+  .evidence { -webkit-line-clamp: 1; }
+  .card-foot { padding-top: 7px; }
+  .card-foot .checked { grid-column: 1; }
+  .card-foot .go { grid-column: 2; grid-row: 1 / 3; }
+}

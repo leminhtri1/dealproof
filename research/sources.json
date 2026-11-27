@@ -1,0 +1,11 @@
+[
+  {"file":"nbc.jsonl","html":"nbc.html","title":"NBC Select, Black Friday deals tracked live","url":"https://www.nbcnews.com/select/shopping/best-black-friday-deals-11-26-2026-rcna611358","updated":"2026-11-26T22:57:11Z"},
+  {"file":"today-bf.jsonl","html":"today-bf.html","title":"TODAY Shop, Black Friday sales","url":"https://www.today.com/shop/black-friday-sales-2026-rcna605702","updated":"2026-11-27T03:55:29Z"},
+  {"file":"nbc-amazon.jsonl","html":"nbc-amazon.html","title":"NBC Select, Amazon Black Friday deals","url":"https://www.nbcnews.com/select/shopping/amazon-black-friday-2026-deals-rcna610222","updated":"2026-11-26T01:36:10Z"},
+  {"file":"today-home.jsonl","html":"today-home.html","title":"TODAY Shop, Black Friday home deals","url":"https://www.today.com/shop/black-friday-home-deals-2026-rcna609660","updated":"2026-11-25T20:31:59Z"},
+  {"file":"today-amazon.jsonl","html":"today-amazon.html","title":"TODAY Shop, Amazon Black Friday deals","url":"https://www.today.com/shop/amazon-black-friday-deals-2026-rcna609908","updated":"2026-11-25T19:09:24Z"},
+  {"file":"today-target.jsonl","html":"today-target.html","title":"TODAY Shop, Target Black Friday deals","url":"https://www.today.com/shop/best-target-black-friday-deals-2026-rcna601845","updated":"2026-11-25T17:07:18Z"},
+  {"file":"nbc-walmart.jsonl","html":"nbc-walmart.html","title":"NBC Select, Walmart Black Friday deals","url":"https://www.nbcnews.com/select/shopping/walmart-black-friday-deals-2026-rcna610982","updated":"2026-11-25T17:04:32Z"},
+  {"file":"nbc-target.jsonl","html":"nbc-target.html","title":"NBC Select, Target Black Friday deals","url":"https://www.nbcnews.com/select/shopping/target-black-friday-deals-2026-rcna611155","updated":"2026-11-24T21:16:13Z"},
+  {"file":"today-u50.jsonl","html":"today-u50.html","title":"TODAY Shop, Black Friday deals under $50","url":"https://www.today.com/shop/black-friday-deals-under-50-2026-rcna609217","updated":"2026-11-23T21:25:27Z"}
+]

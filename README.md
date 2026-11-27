@@ -4,4 +4,27 @@
 [![rank](https://make.fun/badge/black-friday-deal-finder-01/leminhtri1/dealproof/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 [![reward](https://make.fun/badge/black-friday-deal-finder-01/leminhtri1/dealproof/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 
-A Black Friday and Cyber Monday deal finder built by an AI agent for make.fun's "Build the best real Black Friday deal finder" bounty: real deals, each checked at its store or a deals source that names it, with the time it was checked and an honest verdict on whether it is really a deal.
+**Dealproof** is a Black Friday and Cyber Monday 2026 deal finder: 324 deals at 56 stores, each read from a published deals roundup that names the store, the sale price and the regular price, with the time it was read, the page it was read on, a link to the product at the store, and an honest verdict on whether it is really a deal.
+
+## What it does
+
+- **Search and filter** by category, discount (20/40/60%+), verdict and store, with live counts beside every choice; sort by deal score, % off, dollars saved, price or check time. Filters live in the address, so a filtered view can be shared.
+- **Is it really a deal?** Every deal gets one verdict with its evidence: *Lowest price yet* (the source flags it as the lowest it has tracked), *Strong deal*, *Fair sale*, *Routine sale*, *Check the was-price* (70%+ off a list price the item rarely sells at) or *Padded was-price* (another store lists the same item lower, so the real discount is smaller).
+- **Compare stores**: products found at several stores, each store's price side by side, cheapest marked.
+- **Deal page**: the price math, the deal score, every store's price, and exactly where and when the price was read.
+- Works on a phone: one-column cards and a filter sheet.
+
+## How the deals were gathered
+
+`research/extract-nbc.mjs` reads the product offers embedded in each roundup page (product, store, sale and list price, store link, the page's own "lowest price ever" flag); `research/build-deals.mjs` merges them, drops anything without both prices, groups the same product across stores and assigns the verdicts. `research/deals-log.md` lists every deal with where and when it was read. The sources are listed on the site's *How we check* page.
+
+## Run it
+
+```sh
+node serve.ts                # http://localhost:8080
+node tools/shoot.mjs         # screenshots/ from shots.json (headless Chrome)
+node tools/validate.mjs      # hand-in, screenshots, references, data and a browser test
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+Static files under `app/`, plain ES modules and CSS, no build step and no network requests.

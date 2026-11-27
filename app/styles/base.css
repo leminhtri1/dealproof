@@ -1,0 +1,79 @@
+/* Dealproof base: colour tokens, type, and the masthead and footer every page shares. */
+:root {
+  --paper: #f7f1e6;
+  --card: #fffdf8;
+  --ink: #1f1b16;
+  --ink-2: #5b5247;
+  --ink-3: #8a7f72;
+  --rule: #e4d9c7;
+  --signal: #d9480f;
+  --signal-ink: #fff8ec;
+  --lowest: #0b7a4b;
+  --strong: #1764a6;
+  --fair: #a86a12;
+  --routine: #6b6560;
+  --steep: #8f3b1b;
+  --padded: #b4234f;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 var(--sans); }
+a { color: inherit; }
+h1, h2 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; }
+s { color: var(--ink-3); text-decoration-thickness: 1.5px; }
+kbd { font: 600 12px var(--mono); background: #fff3d6; border: 1px dashed var(--fair); border-radius: 4px; padding: 1px 6px; }
+button, select, input { font: inherit; color: inherit; }
+
+.masthead {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 22px;
+  padding: 10px 28px; background: var(--ink); color: var(--signal-ink);
+  box-shadow: 0 2px 0 var(--signal);
+}
+.brand { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+.brand-mark { width: 30px; height: 30px; }
+.brand-mark path:first-child { fill: var(--signal); }
+.brand-mark circle { fill: var(--ink); }
+.brand-mark .tick { fill: none; stroke: var(--signal-ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.brand-name { font: 700 23px/1 var(--serif); letter-spacing: -0.02em; }
+.brand-name b { color: var(--signal); }
+
+.search { flex: 1; max-width: 560px; display: flex; align-items: center; gap: 8px; background: #2d2822; border: 1px solid #4a4239; border-radius: 999px; padding: 0 14px; }
+.search:focus-within { border-color: var(--signal); }
+.search svg { width: 17px; height: 17px; fill: none; stroke: #b9ad9d; stroke-width: 2; stroke-linecap: round; flex: none; }
+.search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; padding: 9px 0; color: var(--signal-ink); }
+.search input::placeholder { color: #a99d8e; }
+
+.topnav { display: flex; gap: 4px; margin-left: auto; }
+.topnav a { text-decoration: none; padding: 7px 12px; border-radius: 999px; font-weight: 600; font-size: 14px; color: #e9dfcf; white-space: nowrap; }
+.topnav a:hover { background: #3a332b; }
+.topnav a.here { background: var(--signal); color: var(--signal-ink); }
+
+#app { max-width: 1320px; margin: 0 auto; padding: 0 28px 40px; min-height: 70vh; }
+.loading { padding: 80px 0; text-align: center; color: var(--ink-2); }
+.sitefoot { border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 13px; padding: 18px 28px 28px; max-width: 1320px; margin: 0 auto; }
+
+.none { text-align: center; padding: 60px 20px; background: var(--card); border: 1px dashed var(--rule); border-radius: var(--radius); }
+
+/* Verdict badges and dots, used on cards, panels and the detail page. */
+.verdict { display: inline-flex; align-items: center; gap: 6px; font: 700 12px/1 var(--sans); letter-spacing: .02em; text-transform: uppercase; padding: 5px 9px 5px 7px; border-radius: 999px; color: #fff; background: var(--c); white-space: nowrap; }
+.verdict i { width: 8px; height: 8px; border-radius: 50%; background: #fff; opacity: .9; }
+.verdict.small { font-size: 10.5px; padding: 4px 8px 4px 6px; }
+.v-lowest { --c: var(--lowest); }
+.v-strong { --c: var(--strong); }
+.v-fair { --c: var(--fair); }
+.v-routine { --c: var(--routine); }
+.v-steep { --c: var(--steep); }
+.v-padded { --c: var(--padded); }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--c, hsl(var(--hue) 55% 42%)); }
+
+.store { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.store b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; font: 800 12px/1 var(--sans); color: #fff; background: hsl(var(--hue) 55% 38%); }
+
+.glyph { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.glyph.big { width: 54px; height: 54px; padding: 10px; border-radius: 14px; background: #f1e6d3; color: var(--ink-2); stroke-width: 1.4; }
