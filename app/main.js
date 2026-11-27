@@ -13,11 +13,11 @@ const root = document.getElementById('app');
 const searchForm = document.getElementById('search');
 const searchBox = document.getElementById('q');
 
-function prepare({ deals, sources }) {
+function prepare({ deals, sources, screened }) {
   const byId = Object.fromEntries(deals.map(d => [d.id, d]));
   const count = key => Object.entries(deals.reduce((m, d) => (m[d[key]] = (m[d[key]] || 0) + 1, m), {}))
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name]) => name);
-  return { deals, sources, byId, categories: count('category'), stores: count('store') };
+  return { deals, sources, screened, byId, categories: count('category'), stores: count('store') };
 }
 
 async function render(data) {
