@@ -1,9 +1,13 @@
 // Starts Dealproof: loads the deal data, then draws the view the address names and redraws on every change.
 import { parseRoute, listHash } from './lib/route.js';
 import { renderListView } from './views/list-view.js';
-import { renderDealView } from './views/deal-view.js';
-import { renderCompareView } from './views/compare-view.js';
-import { renderMethodView } from './views/method-view.js';
+
+// The deal list draws first; the other views load the first time someone opens them.
+const LATER_VIEWS = {
+  deal: () => import('./views/deal-view.js').then(m => m.renderDealView),
+  compare: () => import('./views/compare-view.js').then(m => m.renderCompareView),
+  method: () => import('./views/method-view.js').then(m => m.renderMethodView),
+};
 
 const root = document.getElementById('app');
 const searchForm = document.getElementById('search');
@@ -16,13 +20,15 @@ function prepare({ deals, sources }) {
   return { deals, sources, byId, categories: count('category'), stores: count('store') };
 }
 
-function render(data) {
+async function render(data) {
   const route = parseRoute();
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('here', a.dataset.nav === route.view));
-  if (route.view === 'deal') renderDealView(root, data, route.id);
-  else if (route.view === 'compare') renderCompareView(root, data, route.filters);
-  else if (route.view === 'method') renderMethodView(root, data);
-  else renderListView(root, data, route.filters);
+  if (route.view === 'list') renderListView(root, data, route.filters);
+  else {
+    const draw = await LATER_VIEWS[route.view]();
+    if (parseRoute().view !== route.view) return;
+    draw(root, data, route.view === 'deal' ? route.id : route.filters);
+  }
   if (route.filters && document.activeElement !== searchBox) searchBox.value = route.filters.q;
 }
 
@@ -46,7 +52,7 @@ async function start() {
   });
   searchForm.addEventListener('submit', e => e.preventDefault());
   lastView = parseRoute().view;
-  render(data);
+  await render(data);
   document.documentElement.dataset.ready = 'true';
 }
 
