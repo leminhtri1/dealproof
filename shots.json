@@ -1,6 +1,6 @@
 [
-  { "file": "1-deals.jpg", "path": "#/?off=40", "viewport": { "width": 1280, "height": 800 } },
-  { "file": "2-deal.jpg", "path": "#/deal/apple-airpods-pro-3--amazon", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "1-deals.jpg", "path": "#/?cat=TV%20%26%20streaming", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "2-deal.jpg", "path": "#/deal/samsung-the-frame-series-65-tv--samsung", "viewport": { "width": 1280, "height": 800 } },
   { "file": "3-compare.jpg", "path": "#/compare", "viewport": { "width": 1280, "height": 800 } },
-  { "file": "4-phone.jpg", "path": "#/?q=ninja", "viewport": { "width": 390, "height": 844 } }
+  { "file": "4-phone.jpg", "path": "#/?q=airpods", "viewport": { "width": 390, "height": 844 } }
 ]

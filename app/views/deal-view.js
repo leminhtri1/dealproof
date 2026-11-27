@@ -3,7 +3,7 @@
 import { escapeHtml, money, savings, checkTime, hostOf } from '../lib/format.js';
 import { VERDICTS, verdictBadge } from '../lib/verdicts.js';
 import { dealHash } from '../lib/route.js';
-import { storeChip } from '../ui/deal-card.js';
+import { storeChip, recheckNote } from '../ui/deal-card.js';
 import { categoryGlyph } from '../ui/glyphs.js';
 
 function scoreMeter(score) {
@@ -65,6 +65,7 @@ export function renderDealView(root, data, id) {
         <dt>Read on</dt><dd><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener">${escapeHtml(source.title)}</a></dd>
         <dt>Source updated</dt><dd>${checkTime(source.updated)}</dd>
         <dt>Store link</dt><dd>${escapeHtml(hostOf(deal.url))}</dd>
+        <dt>Store page</dt><dd>${deal.recheck ? recheckNote(deal) : 'Not read: this store blocks automated page reads, so check the price in your cart.'}</dd>
       </dl>
     </section>
   </aside>

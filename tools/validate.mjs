@@ -99,6 +99,10 @@ try {
   await waitFor(cdp, `location.hash.includes('q=airpods')`);
   const searched = await count();
   check(searched !== all && /^\d/.test(searched), `search "airpods": ${all} -> ${searched}`);
+  await cdp.send('Runtime.evaluate', { expression: `document.querySelector('.toolbar .each').click()` });
+  await waitFor(cdp, `location.hash.includes('each=1')`);
+  const every = await count();
+  check(every !== searched && /^\d+ deals$/.test(every), `every store's offer: ${searched} -> ${every}`);
   await cdp.send('Runtime.evaluate', { expression: `document.querySelector('input[name=off][value="40"]').click()` });
   await waitFor(cdp, `location.hash.includes('off=40')`);
   check(true, `discount filter applied: ${await count()}`);

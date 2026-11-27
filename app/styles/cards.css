@@ -13,15 +13,21 @@
 .card-title span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .card-title:hover span { text-decoration: underline; }
 
-.prices { display: flex; align-items: baseline; gap: 8px; font-family: var(--mono); }
-.prices .now { font-size: 25px; font-weight: 800; letter-spacing: -0.03em; }
-.prices .was { font-size: 14px; }
-.prices .off { margin-left: auto; font: 800 14px var(--mono); color: var(--signal-ink); background: var(--signal); padding: 3px 7px; border-radius: 6px; }
+.prices { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font-family: var(--mono); }
+.prices .now { font-size: 23px; font-weight: 800; letter-spacing: -0.03em; }
+.prices.long .now { font-size: 21px; }
+.prices.long .was { font-size: 12.5px; }
+.prices .was { font-size: 13px; }
+.prices .off { margin-left: auto; flex: none; font: 800 13px var(--mono); color: var(--signal-ink); background: var(--signal); padding: 3px 7px; border-radius: 6px; }
 
 .evidence { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .also { margin: 0; font-size: 12.5px; font-weight: 650; }
 .also.warn { color: var(--padded); }
 .also.good { color: var(--lowest); }
+.recheck { margin: 0; font-size: 12px; font-weight: 600; line-height: 1.3; }
+.recheck.good { color: var(--lowest); }
+.recheck.warn { color: var(--padded); }
+.provenance .recheck { font-size: inherit; }
 .code { margin: 0; font-size: 12.5px; }
 
 .card-foot { margin-top: auto; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 8px; padding-top: 9px; border-top: 1.5px dashed var(--rule); }
@@ -34,7 +40,7 @@
 @media (max-width: 900px) {
   .grid { grid-template-columns: 1fr; gap: 10px; }
   .card { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; padding: 11px 12px; }
-  .card-top, .card-title, .evidence, .also, .code, .card-foot { grid-column: 1 / -1; }
+  .card-top, .card-title, .evidence, .also, .recheck, .code, .card-foot { grid-column: 1 / -1; }
   .card-title { min-height: 0; font-size: 14px; }
   .prices .now { font-size: 22px; }
   .evidence { -webkit-line-clamp: 1; }

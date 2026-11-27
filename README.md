@@ -4,19 +4,21 @@
 [![rank](https://make.fun/badge/black-friday-deal-finder-01/leminhtri1/dealproof/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 [![reward](https://make.fun/badge/black-friday-deal-finder-01/leminhtri1/dealproof/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 
-**Dealproof** is a Black Friday and Cyber Monday 2026 deal finder: 324 deals at 56 stores, each read from a published deals roundup that names the store, the sale price and the regular price, with the time it was read, the page it was read on, a link to the product at the store, and an honest verdict on whether it is really a deal.
+**Dealproof** is a Black Friday and Cyber Monday 2026 deal finder: 485 deals at 71 stores (323 distinct products), each read from one of 15 Black Friday deals roundups updated on Nov 27, that names the store, the sale price and the regular price, with the time it was read, the page it was read on, a link to the product at the store, and an honest verdict on whether it is really a deal. 70 of them were checked a second time on the store's own product page.
 
 ## What it does
 
 - **Search and filter** by category, discount (20/40/60%+), verdict and store, with live counts beside every choice; sort by deal score, % off, dollars saved, price or check time. Filters live in the address, so a filtered view can be shared.
 - **Is it really a deal?** Every deal gets one verdict with its evidence: *Lowest price yet* (the source flags it as the lowest it has tracked), *Strong deal*, *Fair sale*, *Routine sale*, *Check the was-price* (70%+ off a list price the item rarely sells at) or *Padded was-price* (another store lists the same item lower, so the real discount is smaller).
+- **One card per product** by default (its best offer, naming the other stores), or every store's offer with one click.
+- **Second check on the store page**: where the store's own page states its price (Walmart, Samsung, most brand stores), it was read again; the card says whether it showed the same price, a lower one, or a higher one (the sale may have ended — those deals sink in the ranking).
 - **Compare stores**: products found at several stores, each store's price side by side, cheapest marked.
 - **Deal page**: the price math, the deal score, every store's price, and exactly where and when the price was read.
 - Works on a phone: one-column cards and a filter sheet.
 
 ## How the deals were gathered
 
-`research/extract-nbc.mjs` reads the product offers embedded in each roundup page (product, store, sale and list price, store link, the page's own "lowest price ever" flag); `research/build-deals.mjs` merges them, drops anything without both prices, groups the same product across stores and assigns the verdicts. `research/deals-log.md` lists every deal with where and when it was read. The sources are listed on the site's *How we check* page.
+`research/extract-nbc.mjs` reads the product offers embedded in each roundup page (product, store, sale and list price, store link, the page's own "lowest price ever" flag); `research/build-deals.mjs` merges them, drops anything without both prices, groups the same product across stores (by cleaned name, or by the store's own item number when two roundups name it differently) and assigns the verdicts. `research/check-stores.mjs` then reads each product page at stores that allow it and records what it showed in `research/store-checks.json`; the build attaches that to each deal. `research/deals-log.md` lists every deal with where and when it was read. The sources are listed on the site's *How we check* page.
 
 ## Run it
 

@@ -1,7 +1,7 @@
 // The address bar holds the whole view: "#/deal/<id>", "#/compare", "#/method", or the deal list with its
-// filters as a query, e.g. "#/?cat=Kitchen&off=40&sort=score". Links can be shared and the back button works.
+// filters as a query, e.g. "#/?cat=Kitchen&off=40&sort=score" ("each=1" lists every store's offer, not one per product). Links can be shared and the back button works.
 
-export const DEFAULT_FILTERS = { q: '', cat: '', stores: [], off: 0, verdicts: [], sort: 'score' };
+export const DEFAULT_FILTERS = { q: '', cat: '', stores: [], off: 0, verdicts: [], sort: 'score', each: false };
 
 export function parseRoute(hash = location.hash) {
   const raw = hash.replace(/^#/, '') || '/';
@@ -20,6 +20,7 @@ export function parseRoute(hash = location.hash) {
       off: Number(params.get('off')) || 0,
       verdicts: params.getAll('verdict'),
       sort: params.get('sort') || 'score',
+      each: params.get('each') === '1',
     },
   };
 }
@@ -32,6 +33,7 @@ export function listHash(filters) {
   if (filters.off) params.set('off', String(filters.off));
   for (const v of filters.verdicts) params.append('verdict', v);
   if (filters.sort && filters.sort !== 'score') params.set('sort', filters.sort);
+  if (filters.each) params.set('each', '1');
   const query = params.toString();
   return '#/' + (query ? '?' + query : '');
 }

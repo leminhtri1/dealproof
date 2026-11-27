@@ -26,18 +26,28 @@ function otherStores(deal) {
   return `<p class="also good">Best of ${plural(deal.alsoAt.length + 1, 'store')} we checked</p>`;
 }
 
+// What the store's own page showed when it was read after the roundup (only for stores whose pages could be read).
+export function recheckNote(deal) {
+  const r = deal.recheck;
+  if (!r) return '';
+  if (r.status === 'match') return `<p class="recheck good">✓ Same price on the store page, ${checkTime(r.at)}</p>`;
+  if (r.status === 'lower') return `<p class="recheck good">Store page showed ${money(r.price)}, even lower, ${checkTime(r.at)}</p>`;
+  return `<p class="recheck warn">Store page showed ${money(r.price)} at ${checkTime(r.at)}: the sale may have ended or apply only in the cart</p>`;
+}
+
 export function dealCard(deal, sources) {
   const source = sources[deal.src];
   return `<article class="card" data-id="${escapeHtml(deal.id)}">
   <header class="card-top">${storeChip(deal.store)}${verdictBadge(deal.verdict, 'small')}</header>
   <a class="card-title" href="${dealHash(deal.id)}">${categoryGlyph(deal.category)}<span>${escapeHtml(deal.title)}</span></a>
-  <div class="prices">
+  <div class="prices${deal.was >= 1000 ? ' long' : ''}">
     <span class="now">${money(deal.price)}</span>
     <span class="was"><s>${money(deal.was)}</s></span>
     <span class="off">−${deal.off}%</span>
   </div>
   <p class="evidence">${escapeHtml(deal.evidence)}</p>
   ${otherStores(deal)}
+  ${recheckNote(deal)}
   ${deal.code ? `<p class="code">Code <kbd>${escapeHtml(deal.code)}</kbd></p>` : ''}
   <footer class="card-foot">
     <span class="checked"><i aria-hidden="true"></i>Checked ${checkTime(deal.checked)}</span>

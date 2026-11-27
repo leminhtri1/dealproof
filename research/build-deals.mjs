@@ -3,22 +3,26 @@
 // list price, store link and the roundup's own "lowest price ever" flag. Nothing here invents a price: offers
 // without both prices, or whose sale price is not below the list price, are dropped.
 //
-// usage: node research/build-deals.mjs <pages dir> <sources.json>
-import { readFileSync, writeFileSync, statSync, mkdirSync } from 'node:fs';
+// A deal whose store page was read afterwards (research/check-stores.mjs) also carries what that page showed.
+//
+// usage: node research/build-deals.mjs <pages dir> <sources.json> [store-checks.json]
+import { readFileSync, writeFileSync, statSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const [pagesDir, sourcesFile] = process.argv.slice(2);
+const [pagesDir, sourcesFile, checksFile] = process.argv.slice(2);
 const sources = JSON.parse(readFileSync(sourcesFile, 'utf8'));
+const storeChecks = checksFile && existsSync(checksFile) ? JSON.parse(readFileSync(checksFile, 'utf8')) : {};
 
 const SKIP_NAME = /audible|membership|subscription|gift card|cookbook|today loves food/i;
 
 // Category by keywords in the product name, then by the roundup section it sat under.
 const CATEGORY_RULES = [
   ['TV & streaming', /\b(tv|television|roku|fire tv|streaming stick|projector|xgimi)\b/i],
-  ['Headphones & audio', /airpods|headphone|earbud|beats|speaker|soundcore|jbl|wonderboom|sonos|airfly|bose/i],
+  ['Headphones & audio', /airpods|headphone|earbud|buds|beats|speaker|soundbar|surround sound|subwoofer|soundcore|jbl|wonderboom|sonos|airfly|bose/i],
   ['Phones, tablets & wearables', /apple watch|oura|kindle|airtag|tile bluetooth|ipad|galaxy|pixel|fitbit|garmin/i],
   ['Gaming & toys', /nintendo|switch|playstation|xbox|lego|toy|magna-tiles|magnetic tiles|play-doh|plush|spirograph|crayola|3doodler|melissa & doug|dino|hatching|toniebox|playground|fisher-price|blind box|water pets|poker set|light board/i],
-  ['Smart home', /ring |doorbell|kasa|smart plug|wifi|wi-fi|extender|skylight|picture frame|hatch|owlet|pura|ember|camera|anker maggo/i],
+  ['Smart home', /\bring\b|echo |echo$|alexa|nest |blink|doorbell|kasa|smart plug|wifi|wi-fi|extender|skylight|picture frame|hatch|owlet|pura|ember|\bcamera\b|baby monitor|energy monitoring/i],
+  ['Computers & accessories', /laptop|macbook|chromebook|notebook pc|monitor|keyboard|mouse|ssd|hard drive|flash drive|memory card|microsd|charger|charging|power bank|usb|hub|router|mesh|printer|webcam|surface pro/i],
   ['Vacuums & cleaning', /vacuum|roomba|roborock|mop|broom|cleaner|detergent|dishwasher pods|trash bags|drano|paper towels|humdinger|steamery|shoe cleaner/i],
   ['Kitchen', /air fryer|blender|espresso|coffee|keurig|mixer|instant pot|slow cooker|pressure cooker|crock-pot|food processor|toaster|skillet|dutch oven|knife|flatware|oven mitt|pot holder|food storage|ice maker|slushi|sauce fountain|grinder|cutting|mk board|corkscrew|juice glass|food warmer|vitamix|cuisinart|kitchenaid/i],
   ['Tools & outdoor', /drill|driver|screwdriver|ryobi|milwaukee|tape measure|dewalt/i],
@@ -35,7 +39,7 @@ function categorize(name, section) {
   if (s.includes('fashion') || s.includes('clothes')) return 'Clothing & shoes';
   if (s.includes('kitchen') || s.includes('food')) return 'Kitchen';
   if (s.includes('toy') || s.includes('kid') || s.includes('hobby')) return 'Gaming & toys';
-  if (s.includes('tech')) return 'Headphones & audio';
+  if (s.includes('tech')) return 'Computers & accessories';
   return 'Bedding & home decor';
 }
 
@@ -46,7 +50,16 @@ const storeName = s => STORE_ALIASES[s] || s;
 // The product's name as a key that matches the same product across stores and roundups.
 function productKey(name) {
   return name.toLowerCase().replace(/[™®©]/g, '').replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, ' ')
-    .replace(/\b(the|with|and|set|of|pack|count|newest model|inch|in)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    .replace(/\b(the|with|and|set|of|pack|count|newest model|inch|in|class|series|smart|tv|wireless|earbuds|headphones)\b/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+
+// The store's own item number in a link (Amazon ASIN, Target A-number, Walmart item id, Best Buy SKU): two
+// roundups that name one product differently still link to the same item.
+function storeItemId(url) {
+  const m = url.match(/amazon\.com\/(?:.*\/)?(?:dp|gp\/product)\/([A-Z0-9]{10})/) || url.match(/target\.com\/.*\/A-(\d+)/)
+    || url.match(/walmart\.com\/ip\/(?:[^/?]+\/)?(\d{5,})/) || url.match(/bestbuy\.com\/(?:site|product)\/.*\/([A-Z0-9]{7,10})(?:\.p)?(?:[/?]|$)/);
+  return m ? new URL(url).hostname.replace(/^www\./, '') + ':' + m[1] : null;
 }
 const slug = s => s.toLowerCase().replace(/[™®©’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 
@@ -84,6 +97,20 @@ for (const src of sources) {
 }
 
 // Group the same product across stores, then judge each offer on what the roundups showed.
+// Names that clean to the same key, or links to the same store item, are one product (union-find over both).
+const parent = new Map();
+const find = k => { while (parent.get(k) !== k) k = parent.get(k); return k; };
+const join2 = (a, b) => { for (const k of [a, b]) if (!parent.has(k)) parent.set(k, k); const ra = find(a), rb = find(b); if (ra !== rb) parent.set(ra < rb ? rb : ra, ra < rb ? ra : rb); };
+for (const d of offers.values()) { join2('name:' + d.key, 'name:' + d.key); const item = storeItemId(d.url); if (item) join2('name:' + d.key, 'item:' + item); }
+// Each product keeps the first of its cleaned names (in sort order) as its key, never a store item number.
+const nameOf = new Map();
+for (const d of offers.values()) { const r = find('name:' + d.key); if (!nameOf.has(r) || d.key < nameOf.get(r)) nameOf.set(r, d.key); }
+for (const d of offers.values()) d.key = nameOf.get(find('name:' + d.key));
+// One offer per product and store: where two roundups list it, the more recently updated one stands.
+for (const [id, d] of [...offers]) {
+  const twin = [...offers.values()].find(o => o !== d && o.key === d.key && o.store === d.store);
+  if (twin && (twin.sourceUpdated > d.sourceUpdated || (twin.sourceUpdated === d.sourceUpdated && twin.id < d.id))) offers.delete(id);
+}
 const groups = new Map();
 for (const d of offers.values()) { if (!groups.has(d.key)) groups.set(d.key, []); groups.get(d.key).push(d); }
 const money = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
@@ -117,10 +144,15 @@ for (const d of offers.values()) {
   let score = off + { lowest: 22, strong: 8, fair: 0, routine: -10, padded: -25, steep: -30 }[verdict];
   const others = group.filter(g => g !== d).map(g => ({ store: g.store, price: g.price, url: g.url }));
   if (others.length) score += d.price === cheapest ? 6 : -8;
+  // What the store's own page showed later: the same or a lower price backs the deal; a higher one means the
+  // sale may have ended, so the deal sinks in the ranking (its card says why).
+  const sc = storeChecks[d.id];
+  const recheck = sc && sc.status !== 'unreadable' ? { at: sc.at, price: sc.storePrice, status: sc.status } : null;
+  if (recheck) score += recheck.status === 'higher' ? -20 : 5;
   deals.push({
     id: d.id, title: d.title, brand: d.brand, store: d.store, category: d.category,
     price: d.price, was: d.was, off, url: d.url, checked: d.checked, src: sources.findIndex(s => s.title === d.source), verdict, evidence, score: Math.max(1, Math.min(99, Math.round(score))),
-    ...(d.code ? { code: String(d.code) } : {}), ...(others.length ? { group: slug(d.key), alsoAt: others.sort((a, b) => a.price - b.price) } : {}),
+    ...(d.code ? { code: String(d.code) } : {}), ...(recheck ? { recheck } : {}), ...(others.length ? { group: slug(d.key), alsoAt: others.sort((a, b) => a.price - b.price) } : {}),
   });
 }
 deals.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));

@@ -9,7 +9,12 @@ const meta = { modified: article.dateModified, published: article.datePublished,
 console.error(JSON.stringify(meta));
 const seen = new Set();
 let currentSection = '';
-function priceOf(offer, type) { const p = (offer.prices || []).find(x => x.type === type); return p ? Number(p.price) : null; }
+// Prices come as text, with a thousands comma from $1,000 up ("2,599.99"): strip it, or Number() gives NaN.
+function priceOf(offer, type) {
+  const p = (offer.prices || []).find(x => x.type === type);
+  const n = p ? Number(String(p.price).replace(/[,$\s]/g, '')) : NaN;
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
 (function walk(v) {
   if (Array.isArray(v)) return v.forEach(walk);
   if (!v || typeof v !== 'object') return;

@@ -33,6 +33,8 @@
 .sort { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); margin-left: auto; }
 .sort select { border: 1px solid var(--rule); background: var(--card); border-radius: 8px; padding: 6px 8px; font-weight: 600; color: var(--ink); }
 .open-filters { display: none; }
+.each { font-size: 13px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.each:hover { color: var(--signal); }
 
 .more { display: block; margin: 22px auto 0; border: 2px solid var(--ink); background: var(--card); border-radius: 999px; padding: 10px 22px; font-weight: 700; cursor: pointer; }
 .more:hover { background: var(--ink); color: var(--signal-ink); }
@@ -61,6 +63,7 @@
   .toolbar { gap: 8px; padding-bottom: 10px; }
   .chips { order: 5; flex-basis: 100%; }
   .sort { margin-left: auto; font-size: 0; }
+  .each { order: 6; font-size: 12.5px; }
   .sort select { padding: 5px 6px; font-size: 13px; max-width: 150px; }
   .toolbar .count b { font-size: 17px; }
 }
