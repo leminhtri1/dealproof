@@ -24,7 +24,7 @@ function otherStores(deal) {
     const best = cheaper[0];
     return `<p class="also warn">Cheaper at ${escapeHtml(best.store)}: <b>${money(best.price)}</b></p>`;
   }
-  return `<p class="also good">Best of ${plural(deal.alsoAt.length + 1, 'store')} we checked</p>`;
+  return deal.alsoAt.some(a => a.price === deal.price) ? '' : `<p class="also good">Lowest of ${plural(deal.alsoAt.length + 1, 'store')} we checked</p>`;
 }
 
 // What the store's own page showed when it was read after the roundup (only for stores whose pages could be read).
@@ -34,6 +34,15 @@ export function recheckNote(deal) {
   if (r.status === 'match') return `<p class="recheck good">✓ Same price on the store page, ${checkTime(r.at)}</p>`;
   if (r.status === 'lower') return `<p class="recheck good">Store page showed ${money(r.price)}, even lower, ${checkTime(r.at)}</p>`;
   return `<p class="recheck warn">Store page showed ${money(r.price)} at ${checkTime(r.at)}: the sale may have ended or apply only in the cart</p>`;
+}
+
+// What backs the deal, as ticks: every listed deal has the roundup plus at least one more (see How we check).
+function proofRow(deal, source) {
+  const ticks = [[`Roundup`, `Read on ${source.title}, ${checkTime(deal.checked)}`]];
+  if (deal.recheck) ticks.push(['Store page', `The store's own page showed ${money(deal.recheck.price)}, ${checkTime(deal.recheck.at)}`]);
+  if (deal.alsoAt) ticks.push([`${deal.alsoAt.length + 1} stores`, `Compared with ${deal.alsoAt.map(a => `${a.store} ${money(a.price)}`).join(', ')}`]);
+  if (deal.verdict === 'lowest') ticks.push(['Lowest tracked', `${source.title.split(',')[0]} flags this as the lowest price it has tracked`]);
+  return `<ul class="proof" aria-label="What backs this deal">${ticks.map(([label, why]) => `<li title="${escapeHtml(why)}"><span aria-hidden="true">✓</span>${escapeHtml(label)}</li>`).join('')}</ul>`;
 }
 
 export function dealCard(deal, sources) {
@@ -47,8 +56,8 @@ export function dealCard(deal, sources) {
     <span class="off">−${deal.off}%</span>
   </div>
   <p class="evidence">${escapeHtml(deal.evidence)}</p>
+  ${proofRow(deal, source)}
   ${otherStores(deal)}
-  ${recheckNote(deal)}
   ${deal.code ? `<p class="code">Code <kbd>${escapeHtml(deal.code)}</kbd></p>` : ''}
   <footer class="card-foot">
     <span class="checked"><i aria-hidden="true"></i>Checked ${checkTime(deal.checked)}</span>

@@ -58,6 +58,8 @@ await Promise.all(Array.from({ length: 6 }, async () => {
   while (next < todo.length) {
     const d = todo[next++];
     const r = await check(d);
+    // A page that cannot be read now does not erase what it showed at an earlier read: that reading keeps its time.
+    if (r.status === 'unreadable' && results[d.id] && results[d.id].status !== 'unreadable') { console.log('kept      ', d.store.padEnd(16), 'earlier reading of', results[d.id].at); continue; }
     results[d.id] = { at: r.at, status: r.status, ...(r.storePrice != null ? { storePrice: r.storePrice } : {}), ...(r.why ? { why: r.why } : {}) };
     console.log(r.status.padEnd(10), d.store.padEnd(16), String(d.price).padEnd(8), r.storePrice ?? r.why ?? '', d.title.slice(0, 50));
   }

@@ -153,7 +153,9 @@ for (const d of offers.values()) {
   // What the store's own page showed later: the same or a lower price backs the deal; a higher one means the
   // sale may have ended, so the deal sinks in the ranking (its card says why).
   const sc = storeChecks[d.id];
-  const recheck = sc && sc.status !== 'unreadable' ? { at: sc.at, price: sc.storePrice, status: sc.status } : null;
+  // Judged against the price the roundup shows now: a store page read earlier may predate a roundup update.
+  const recheck = sc && sc.status !== 'unreadable' && sc.storePrice > 0 ? { at: sc.at, price: sc.storePrice,
+    status: Math.abs(sc.storePrice - d.price) < 0.01 ? 'match' : sc.storePrice < d.price ? 'lower' : 'higher' } : null;
   if (recheck) score += recheck.status === 'higher' ? -20 : 5;
   deals.push({
     id: d.id, title: d.title, brand: d.brand, store: d.store, category: d.category,
@@ -171,7 +173,7 @@ const firstCut = deals.filter(d => d.verdict !== 'routine' && !(d.recheck && d.r
 const standing = new Set(firstCut.map(d => d.group + '|' + d.store));
 for (const d of firstCut) if (d.alsoAt) { d.alsoAt = d.alsoAt.filter(a => standing.has(d.group + '|' + a.store)); if (!d.alsoAt.length) { delete d.alsoAt; delete d.group; } }
 const backed = firstCut.filter(d => d.recheck || d.alsoAt || d.verdict === 'lowest');
-const pageChecks = Object.values(storeChecks).filter(c => c.status !== 'unreadable');
+const pageChecks = deals.filter(d => d.recheck).map(d => d.recheck);
 const screened = { read: deals.length, cutFirst: deals.length - firstCut.length, roundupOnly: firstCut.length - backed.length,
   pagesRead: pageChecks.length, pagesHigher: pageChecks.filter(c => c.status === 'higher').length };
 console.log(`listed ${backed.length} of ${deals.length}: ${deals.length - firstCut.length} routine or gone up on the store page, ${firstCut.length - backed.length} with only the roundup behind them`);

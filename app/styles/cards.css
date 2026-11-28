@@ -56,3 +56,9 @@
 .save[aria-pressed="true"] { background: #fde9dc; border-color: var(--signal); color: var(--signal); }
 .save.big { display: inline-flex; gap: 6px; height: auto; padding: 11px 16px; margin-left: 8px; font-size: 15px; font-weight: 700; border-radius: 10px; vertical-align: top; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* The proof ticks: the roundup and each further check that backs the deal. */
+.proof { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.proof li { display: inline-flex; align-items: center; gap: 3px; font: 650 11px var(--sans); color: var(--lowest); background: #eaf5ee; border: 1px solid #c4e2cf; border-radius: 999px; padding: 1px 7px 1px 5px; white-space: nowrap; }
+.proof li span { font-weight: 800; }
+@media (max-width: 900px) { .proof { grid-column: 1 / -1; } }
