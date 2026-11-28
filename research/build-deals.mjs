@@ -5,11 +5,13 @@
 //
 // A deal whose store page was read afterwards (research/check-stores.mjs) also carries what that page showed.
 //
-// usage: node research/build-deals.mjs <pages dir> <sources.json> [store-checks.json]
+// usage: node research/build-deals.mjs <pages dir> <sources.json> [store-checks.json] [--all]
 import { readFileSync, writeFileSync, statSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const [pagesDir, sourcesFile, checksFile] = process.argv.slice(2);
+// --all lists every offer, uncut: research/check-stores.mjs reads that list, so a deal can earn its place by its store page.
+const listAll = process.argv.includes("--all");
+const [pagesDir, sourcesFile, checksFile] = process.argv.slice(2).filter(a => a !== "--all");
 const sources = JSON.parse(readFileSync(sourcesFile, 'utf8'));
 const storeChecks = checksFile && existsSync(checksFile) ? JSON.parse(readFileSync(checksFile, 'utf8')) : {};
 
@@ -120,11 +122,15 @@ for (const d of offers.values()) {
   const off = Math.round((1 - d.price / d.was) * 100);
   const cheapest = Math.min(...group.map(g => g.price));
   const lowestList = Math.min(...group.map(g => g.was));
-  let verdict, evidence;
+  let verdict, evidence, fairRef = null;
   if (d.was > lowestList * 1.12) {
     const realOff = Math.round((1 - d.price / lowestList) * 100);
     verdict = 'padded';
-    evidence = `${d.store} lists it at ${money(d.was)}, but ${group.find(g => g.was === lowestList).store} lists the same item at ${money(lowestList)}: measured from that, it is ${realOff}% off, not ${off}%.`;
+    // The real discount, measured from the lowest regular price any store shows: the fake-sale page draws both.
+    fairRef = { realOff, was: lowestList, store: group.find(g => g.was === lowestList).store };
+    evidence = `${d.store} lists it at ${money(d.was)}, but ${group.find(g => g.was === lowestList).store} lists the same item at ${money(lowestList)}: ${realOff > 0 ? `measured from that, it is ${realOff}% off, not ${off}%.`
+      : realOff === 0 ? `so the "${off}% off" price is just that store's regular price.`
+      : `so the "${off}% off" price is ${-realOff}% more than that store's regular price.`}`;
   } else if (off >= 70 && !(/lowest price ever/i.test(d.sourceFlag) && d.price <= cheapest + 0.01)) {
     verdict = 'steep';
     evidence = `${off}% off a ${money(d.was)} regular price: cuts this deep usually mean the item rarely sells at that list price, so judge it by the ${money(d.price)} price itself.`;
@@ -152,7 +158,7 @@ for (const d of offers.values()) {
   deals.push({
     id: d.id, title: d.title, brand: d.brand, store: d.store, category: d.category,
     price: d.price, was: d.was, off, url: d.url, checked: d.checked, src: sources.findIndex(s => s.title === d.source), verdict, evidence, score: Math.max(1, Math.min(99, Math.round(score))),
-    ...(d.code ? { code: String(d.code) } : {}), ...(recheck ? { recheck } : {}), ...(others.length ? { group: slug(d.key), alsoAt: others.sort((a, b) => a.price - b.price) } : {}),
+    ...(d.code ? { code: String(d.code) } : {}), ...(recheck ? { recheck } : {}), ...(fairRef ? { fair: fairRef } : {}), ...(others.length ? { group: slug(d.key), alsoAt: others.sort((a, b) => a.price - b.price) } : {}),
   });
 }
 deals.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
@@ -169,7 +175,12 @@ const pageChecks = Object.values(storeChecks).filter(c => c.status !== 'unreadab
 const screened = { read: deals.length, cutFirst: deals.length - firstCut.length, roundupOnly: firstCut.length - backed.length,
   pagesRead: pageChecks.length, pagesHigher: pageChecks.filter(c => c.status === 'higher').length };
 console.log(`listed ${backed.length} of ${deals.length}: ${deals.length - firstCut.length} routine or gone up on the store page, ${firstCut.length - backed.length} with only the roundup behind them`);
-deals.splice(0, deals.length, ...backed);
+// The offers whose store page showed more than the roundup are not listed as deals, but the fake-sale page shows
+// them as receipts: what the roundup said, what the store page said, and when.
+const wentUp = deals.filter(d => d.recheck && d.recheck.status === 'higher')
+  .map(d => ({ id: d.id, title: d.title, store: d.store, category: d.category, price: d.price, was: d.was, url: d.url, checked: d.checked, src: d.src, recheck: d.recheck }))
+  .sort((a, b) => (b.recheck.price - b.price) / b.price - (a.recheck.price - a.price) / a.price);
+if (!listAll) deals.splice(0, deals.length, ...backed);
 
 mkdirSync('app/data', { recursive: true });
 const header = `// Every deal on Dealproof: ${deals.length} Black Friday offers at ${new Set(deals.map(d => d.store)).size} stores.\n` +
@@ -177,6 +188,7 @@ const header = `// Every deal on Dealproof: ${deals.length} Black Friday offers 
 const sourceList = sources.map(s => ({ title: s.title, url: s.url, updated: s.updated }));
 writeFileSync('app/data/deals.js', header + 'export const sources = ' + JSON.stringify(sourceList, null, 1) + ';\n\n' +
   'export const screened = ' + JSON.stringify(screened) + ';\n\n' +
+  'export const wentUp = ' + JSON.stringify(wentUp, null, 0).replace(/\},\{"id"/g, '},\n{"id"') + ';\n\n' +
   'export const deals = ' + JSON.stringify(deals, null, 0).replace(/\},\{/g, '},\n{') + ';\n');
 
 const log = ['# Deals log', '', 'One line per deal: what was read, where, and when (UTC). Sources:', '',

@@ -50,7 +50,7 @@
   .search { order: 3; flex-basis: 100%; max-width: none; }
   .topnav { margin-left: auto; }
   .topnav a { padding: 6px 9px; font-size: 13px; }
-  .topnav a[data-nav="method"] { display: none; }
+  .topnav a[data-nav="method"], .topnav a[data-nav="compare"] { display: none; }
   #app { padding: 0 14px 30px; }
   .summary { padding: 14px 0 8px; }
   .summary h1 { font-size: 24px; }

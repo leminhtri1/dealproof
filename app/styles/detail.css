@@ -84,3 +84,86 @@
   .cmp li small { grid-column: 1 / -1; }
   .method { padding: 16px; }
 }
+
+/* Fake-sale watch: the claimed and the real discount as two bars, and the receipts under them. */
+.watch-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 6px; }
+.watch-stats p { margin: 0; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 12px 16px; font-size: 14px; }
+.watch-stats b { display: block; font: 800 30px var(--mono); color: var(--padded); letter-spacing: -0.03em; }
+.watch-stats small { display: block; color: var(--ink-2); font-size: 12.5px; }
+.watch-h { font-size: 21px; margin: 24px 0 10px; }
+.watch-h small { font: 500 13px var(--sans); color: var(--ink-3); margin-left: 8px; }
+.fake-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.fake { background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--padded); border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 7px; align-content: start; }
+.fake header { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: start; }
+.fake header .glyph { color: var(--ink-3); }
+.fake header p { margin: 4px 0 0; display: flex; align-items: center; gap: 8px; }
+.fake-title { font-weight: 650; text-decoration: none; line-height: 1.25; }
+.fake-title:hover { text-decoration: underline; }
+.fake-price { font: 800 16px var(--mono); }
+.bar { display: grid; grid-template-columns: 92px 1fr 44px; align-items: center; gap: 8px; font-size: 12.5px; }
+.bar-label { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { height: 10px; background: #efe5d4; border-radius: 10px; overflow: hidden; }
+.bar-track span { display: block; height: 100%; border-radius: 10px; }
+.bar b { font: 800 13px var(--mono); text-align: right; }
+.bar.claimed .bar-track span { background: repeating-linear-gradient(135deg, var(--padded) 0 6px, #d8577d 6px 12px); }
+.bar.claimed b { color: var(--padded); text-decoration: line-through; }
+.bar.real .bar-track span { background: var(--lowest); }
+.bar.real b { color: var(--lowest); }
+.receipt { margin: 2px 0 0; padding-top: 7px; border-top: 1.5px dashed var(--rule); font: 11.5px/1.4 var(--mono); color: var(--ink-2); }
+.wentup { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); font-size: 13.5px; }
+.wentup th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); padding: 9px 10px; border-bottom: 1px solid var(--rule); }
+.wentup td { padding: 8px 10px; border-bottom: 1px dashed var(--rule); vertical-align: top; }
+.wu-title { display: block; font-weight: 650; margin-bottom: 3px; }
+.wentup .num { font: 700 14px var(--mono); white-space: nowrap; }
+.wentup small { display: block; font: 11px var(--sans); color: var(--ink-3); }
+.wentup .up { color: var(--padded); }
+.wentup .rise { color: var(--padded); font-weight: 800; }
+.steep-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.steep-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 10px 14px; }
+.steep-off { color: var(--steep); font-family: var(--mono); }
+
+/* Shortlist: the basket totals, a tip when another store is cheaper, and one block per store. */
+.sl-totals { display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: 12px; align-items: stretch; margin: 8px 0 14px; }
+.sl-totals p { margin: 0; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 10px 18px; }
+.sl-totals small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); }
+.sl-totals b { font: 800 28px var(--mono); letter-spacing: -0.03em; }
+.sl-totals .save-total { background: #eaf5ee; border-color: #b9dcc6; }
+.sl-totals .save-total b { color: var(--lowest); }
+.sl-totals em { font: 800 15px var(--mono); color: var(--lowest); font-style: normal; margin-left: 8px; }
+.sl-actions { display: flex; gap: 8px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+.sl-actions .more { margin: 0; }
+.more.ghost { border-color: var(--rule); }
+.sl-tip { background: #fff3d6; border: 1px dashed var(--fair); border-radius: var(--radius); padding: 10px 16px; margin-bottom: 14px; }
+.sl-tip h2 { font-size: 17px; margin: 0 0 4px; }
+.sl-tip ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+.sl-stores { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-items: start; }
+.sl-store { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 12px 14px; }
+.sl-store header { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1.5px dashed var(--rule); }
+.sl-store header span:not(.store) { color: var(--ink-3); font-size: 13px; }
+.sl-store header .num { margin-left: auto; font: 800 18px var(--mono); }
+.sl-store ul { list-style: none; margin: 0; padding: 0; }
+.sl-item { display: grid; grid-template-columns: 1fr auto auto auto auto; align-items: center; gap: 4px 10px; padding: 8px 0; border-bottom: 1px dashed var(--rule); font-size: 14px; }
+.sl-item:last-child { border-bottom: 0; }
+.sl-item > a:first-child { font-weight: 650; text-decoration: none; grid-column: 1 / -1; }
+.sl-item .num { font: 700 14px var(--mono); grid-column: 1; }
+.sl-off { font: 800 12px var(--mono); color: var(--signal); }
+.sl-item .go { padding: 6px 10px; }
+
+@media (max-width: 900px) {
+  .watch-stats, .fake-list, .sl-stores { grid-template-columns: 1fr; }
+  .wentup thead { display: none; }
+  .wentup tr { display: grid; grid-template-columns: 1fr 1fr auto; padding: 6px 0; }
+  .wentup td:first-child { grid-column: 1 / -1; }
+  .sl-totals { grid-template-columns: repeat(3, 1fr); }
+  .sl-totals b { font-size: 20px; }
+  .sl-actions { grid-column: 1 / -1; justify-content: flex-start; }
+}
+.bar.real.no-cut b { color: var(--padded); }
+.bar.real.no-cut .bar-label { color: var(--padded); font-weight: 700; }
+.sl-item .badge, .sl-item [class*="verdict"] { justify-self: start; }
+@media (max-width: 900px) {
+  .sl-totals { gap: 8px; }
+  .sl-totals p { padding: 8px 10px; }
+  .sl-totals b { font-size: 16px; }
+  .sl-totals em { display: block; margin: 0; font-size: 12px; }
+}

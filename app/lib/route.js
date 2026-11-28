@@ -1,4 +1,4 @@
-// The address bar holds the whole view: "#/deal/<id>", "#/compare", "#/method", or the deal list with its
+// The address bar holds the whole view: "#/deal/<id>", "#/compare", "#/method", "#/watch", "#/shortlist?ids=a,b", or the deal list with its
 // filters as a query, e.g. "#/?cat=Kitchen&off=40&sort=score" ("each=1" lists every store's offer, not one per product). Links can be shared and the back button works.
 
 export const DEFAULT_FILTERS = { q: '', cat: '', stores: [], off: 0, verdicts: [], sort: 'score', each: false };
@@ -11,6 +11,8 @@ export function parseRoute(hash = location.hash) {
   if (parts[0] === 'deal' && parts[1]) return { view: 'deal', id: decodeURIComponent(parts[1]) };
   if (parts[0] === 'compare') return { view: 'compare', filters: { ...DEFAULT_FILTERS, q: params.get('q') || '' } };
   if (parts[0] === 'method') return { view: 'method' };
+  if (parts[0] === 'watch') return { view: 'watch' };
+  if (parts[0] === 'shortlist') return { view: 'shortlist', ids: (params.get('ids') || '').split(',').filter(Boolean) };
   return {
     view: 'list',
     filters: {

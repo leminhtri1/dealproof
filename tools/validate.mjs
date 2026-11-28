@@ -45,7 +45,8 @@ const appFiles = walk('app');
 for (const file of appFiles.filter(f => /\.(html|css|js)$/.test(f))) {
   const text = readFileSync(file, 'utf8');
   const loads = [...text.matchAll(/(?:src|href)\s*=\s*"([^"]+)"/g)].filter(m => !/<a\s[^>]*$/.test(text.slice(Math.max(0, m.index - 300), m.index))).map(m => m[1]);
-  const imports = [...text.matchAll(/(?:import|from)\s*\(?\s*['"]([^'"]+)['"]/g)].map(m => m[1]);
+  // import('x'), import 'x' and ... from 'x' only: a string like 'Remove from' is not an import.
+  const imports = [...text.matchAll(/(?:\bimport\s*\(\s*|\bimport\s+|\bfrom\s+)['"]([^'"]+)['"]/g)].map(m => m[1]);
   const cssUrls = [...text.matchAll(/url\(\s*['"]?([^'")]+)/g)].map(m => m[1]);
   for (const ref of [...loads, ...imports, ...cssUrls]) {
     if (ref.startsWith('data:') || ref.startsWith('#') || ref.includes('${')) continue;
@@ -115,6 +116,20 @@ try {
     await waitFor(cdp, `!!document.querySelector('${hash === '#/compare' ? '.cmp' : '.method'}')`);
     check(true, `${hash} renders`);
   }
+  await cdp.send('Runtime.evaluate', { expression: `location.hash = '#/watch'` });
+  const fakes = await waitFor(cdp, `document.querySelectorAll('.fake').length`);
+  check(fakes > 0, `#/watch renders ${fakes} padded-price receipts`);
+  // Save two deals from the list, then the shortlist totals them, and its link brings the same list back.
+  await cdp.send('Runtime.evaluate', { expression: `localStorage.clear(); location.hash = '#/'` });
+  await waitFor(cdp, `!!document.querySelector('.card [data-save]') && location.hash === '#/'`);
+  await cdp.send('Runtime.evaluate', { expression: `document.querySelectorAll('.card [data-save]')[0].click(); document.querySelectorAll('.card [data-save]')[1].click()` });
+  check(await waitFor(cdp, `document.getElementById('shortlist-count').textContent`) === '2', 'saving two deals sets the shortlist count to 2');
+  await cdp.send('Runtime.evaluate', { expression: `location.hash = '#/shortlist'` });
+  const items = await waitFor(cdp, `document.querySelectorAll('.sl-item').length`);
+  const link = await waitFor(cdp, `document.getElementById('copy') && document.getElementById('copy').dataset.link`);
+  check(items === 2 && /#\/shortlist\?ids=.+,.+/.test(link), `#/shortlist lists ${items} saved deals with a share link`);
+  await cdp.send('Runtime.evaluate', { expression: `localStorage.clear(); location.hash = '${link.split('#')[1]}'.replace(/^/, '#')` });
+  check(await waitFor(cdp, `document.querySelectorAll('.sl-item').length && document.getElementById('keep') ? document.querySelectorAll('.sl-item').length : 0`) === 2, 'the share link shows the same two deals, ready to keep');
   check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join('; ') : ''}`);
 } finally {
   cdp.close(); proc.kill(); server.close();

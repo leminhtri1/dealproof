@@ -1,6 +1,6 @@
 [
   { "file": "1-deals.jpg", "path": "#/?cat=TV%20%26%20streaming", "viewport": { "width": 1280, "height": 800 } },
-  { "file": "2-deal.jpg", "path": "#/deal/samsung-the-frame-series-65-tv--samsung", "viewport": { "width": 1280, "height": 800 } },
-  { "file": "3-compare.jpg", "path": "#/compare", "viewport": { "width": 1280, "height": 800 } },
-  { "file": "4-phone.jpg", "path": "#/?q=airpods", "viewport": { "width": 390, "height": 844 } }
+  { "file": "2-watch.jpg", "path": "#/watch", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "3-deal.jpg", "path": "#/deal/samsung-the-frame-series-65-tv--samsung", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "4-shortlist-phone.jpg", "path": "#/shortlist?ids=apple-airpods-pro-3--target,apple-watch-se-3--target,sony-bravia-7-ii-series-65-inch-tv--best-buy,samsung-galaxy-watch-8--walmart,amazon-fire-tv-stick-4k-plus--amazon", "viewport": { "width": 390, "height": 844 } }
 ]

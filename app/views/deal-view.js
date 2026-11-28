@@ -5,6 +5,7 @@ import { VERDICTS, verdictBadge } from '../lib/verdicts.js';
 import { dealHash } from '../lib/route.js';
 import { storeChip, recheckNote } from '../ui/deal-card.js';
 import { categoryGlyph } from '../ui/glyphs.js';
+import { saveButton } from '../lib/shortlist.js';
 
 function scoreMeter(score) {
   return `<div class="meter" role="img" aria-label="Deal score ${score} out of 100">
@@ -47,6 +48,7 @@ export function renderDealView(root, data, id) {
     </div>
     <p class="math">${money(deal.was)} − ${money(deal.price)} = ${savings(deal)}, which is ${deal.off}% of the regular price.</p>
     <a class="go big" href="${escapeHtml(deal.url)}" target="_blank" rel="noopener nofollow">Go to ${escapeHtml(deal.store)} <span aria-hidden="true">→</span><small>${escapeHtml(hostOf(deal.url))}</small></a>
+    ${saveButton(deal.id, true)}
     ${deal.code ? `<p class="code">Use code <kbd>${escapeHtml(deal.code)}</kbd> at checkout.</p>` : ''}
     ${deal.alsoAt ? `<h2>Same product, other stores</h2>${storeTable(deal, data.byId)}` : ''}
   </section>

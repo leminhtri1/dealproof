@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/black-friday-deal-finder-01/leminhtri1/dealproof/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 [![reward](https://make.fun/badge/black-friday-deal-finder-01/leminhtri1/dealproof/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 
-**Dealproof** is a Black Friday and Cyber Monday 2026 deal finder: 263 deals at 56 stores, each read from one of 15 Black Friday deals roundups updated on Nov 27, that names the store, the sale price and the regular price, with the time it was read, the page it was read on, a link to the product at the store, and an honest verdict on whether it is really a deal. Only deals backed twice are listed: besides the roundup, the store's own page confirmed the price, another store's price was compared, or the roundup flagged it as the lowest price it has tracked. Routine sales and deals whose store page showed a higher price are left out.
+**Dealproof** is a Black Friday and Cyber Monday 2026 deal finder: 344 deals at 62 stores, each read from one of 16 Black Friday deals roundups updated on Nov 28, that names the store, the sale price and the regular price, with the time it was read, the page it was read on, a link to the product at the store, and an honest verdict on whether it is really a deal. Only deals backed twice are listed: besides the roundup, the store's own page confirmed the price, another store's price was compared, or the roundup flagged it as the lowest price it has tracked. Routine sales and deals whose store page showed a higher price are left out.
 
 ## What it does
 
@@ -12,6 +12,8 @@
 - **Is it really a deal?** Every deal gets one verdict with its evidence: *Lowest price yet* (the source flags it as the lowest it has tracked), *Strong deal*, *Fair sale*, *Routine sale*, *Check the was-price* (70%+ off a list price the item rarely sells at) or *Padded was-price* (another store lists the same item lower, so the real discount is smaller).
 - **One card per product** by default (its best offer, naming the other stores), or every store's offer with one click.
 - **Second check on the store page**: where the store's own page states its price (Walmart, Samsung, most brand stores), it was read again; the card says whether it showed the same price or a lower one; deals whose page showed a higher price are left out.
+- **Fake-sale watch**: every padded regular price drawn as two bars, the discount the store claims and the real one measured from another store's regular price for the same item (some "deals" cost more than another store's regular price), plus the prices that had gone back up on the store's own page, with both readings and their times.
+- **Shortlist**: save deals with the star; the shortlist totals what you pay and save, splits it by store, points out anything another store sells for less, and can be shared as a link.
 - **Compare stores**: products found at several stores, each store's price side by side, cheapest marked.
 - **Deal page**: the price math, the deal score, every store's price, and exactly where and when the price was read.
 - Works on a phone: one-column cards and a filter sheet.

@@ -4,6 +4,7 @@ import { escapeHtml, money, checkTime, plural } from '../lib/format.js';
 import { verdictBadge } from '../lib/verdicts.js';
 import { dealHash } from '../lib/route.js';
 import { categoryGlyph } from './glyphs.js';
+import { saveButton } from '../lib/shortlist.js';
 
 // A colour per store from its name, so stores are easy to tell apart without using anyone's logo.
 export function storeHue(store) {
@@ -52,7 +53,7 @@ export function dealCard(deal, sources) {
   <footer class="card-foot">
     <span class="checked"><i aria-hidden="true"></i>Checked ${checkTime(deal.checked)}</span>
     <span class="via" title="Price read on ${escapeHtml(source.title)}">via ${escapeHtml(source.title.split(',')[0])}</span>
-    <a class="go" href="${escapeHtml(deal.url)}" target="_blank" rel="noopener nofollow" aria-label="Go to ${escapeHtml(deal.store)}">Go to store <span aria-hidden="true">→</span></a>
+    ${saveButton(deal.id)}<a class="go" href="${escapeHtml(deal.url)}" target="_blank" rel="noopener nofollow" aria-label="Go to ${escapeHtml(deal.store)}">Go to store <span aria-hidden="true">→</span></a>
   </footer>
 </article>`;
 }
